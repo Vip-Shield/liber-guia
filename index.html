@@ -305,6 +305,16 @@
             font-size: 0.95rem;
             margin-bottom: 0;
         }
+        .book-actions .btn-ordenar {
+            width: auto;
+            padding: 0.6rem 0.45rem;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        .book-actions .btn-ordenar:disabled {
+            opacity: 0.3;
+            cursor: default;
+        }
 
         /* Tela de Tracker Individual */
         .progress-header {
@@ -755,12 +765,26 @@
                             </div>
                         </div>
                         <div class="book-actions">
+                            <button class="btn-ordenar" title="Mover para cima" aria-label="Mover para cima" onclick="moverLivro(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
+                            <button class="btn-ordenar" title="Mover para baixo" aria-label="Mover para baixo" onclick="moverLivro(${index}, 1)" ${index === meusLivros.length - 1 ? 'disabled' : ''}>▼</button>
                             <button onclick="abrirTracker(${index})">Abrir</button>
                         </div>
                     </div>
                 `;
                 container.appendChild(div);
             });
+        }
+
+        // Reordenar os livros na lista (a ordem do array é a ordem exibida,
+        // salva no localStorage e no backup exportado)
+        function moverLivro(index, direcao) {
+            const novoIndex = index + direcao;
+            if (novoIndex < 0 || novoIndex >= meusLivros.length) return;
+            const temp = meusLivros[index];
+            meusLivros[index] = meusLivros[novoIndex];
+            meusLivros[novoIndex] = temp;
+            salvarDados();
+            renderListaLivros();
         }
 
         function atualizarMetaDiaria() {
