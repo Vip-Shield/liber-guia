@@ -305,15 +305,53 @@
             font-size: 0.95rem;
             margin-bottom: 0;
         }
+        /* Ações em coluna estreita à direita (▲▼ lado a lado sobre o
+           "Abrir") para o título não espremer no celular */
+        .book-actions {
+            flex-direction: column;
+            width: 84px;
+        }
+        .book-actions .ordenar-group {
+            display: flex;
+            gap: 0.5rem;
+        }
         .book-actions .btn-ordenar {
+            flex: 1;
             width: auto;
-            padding: 0.6rem 0.45rem;
+            min-width: 0;
+            padding: 0.45rem 0;
             background-color: rgba(255, 255, 255, 0.2);
             color: white;
         }
         .book-actions .btn-ordenar:disabled {
             opacity: 0.3;
             cursor: default;
+        }
+        .book-actions > button {
+            width: 100%;
+        }
+        /* Celular: título em largura total e botões em linha abaixo,
+           sem espremer o título nem deixar vazio à direita */
+        @media (max-width: 600px) {
+            .book-info {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .book-actions {
+                flex-direction: row;
+                width: auto;
+            }
+            .book-actions .ordenar-group {
+                flex: 0 0 auto;
+            }
+            .book-actions .btn-ordenar {
+                flex: 0 0 44px;
+                padding: 0.6rem 0;
+            }
+            .book-actions > button {
+                flex: 1;
+                width: auto;
+            }
         }
 
         /* Tela de Tracker Individual */
@@ -765,8 +803,10 @@
                             </div>
                         </div>
                         <div class="book-actions">
-                            <button class="btn-ordenar" title="Mover para cima" aria-label="Mover para cima" onclick="moverLivro(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
-                            <button class="btn-ordenar" title="Mover para baixo" aria-label="Mover para baixo" onclick="moverLivro(${index}, 1)" ${index === meusLivros.length - 1 ? 'disabled' : ''}>▼</button>
+                            <div class="ordenar-group">
+                                <button class="btn-ordenar" title="Mover para cima" aria-label="Mover para cima" onclick="moverLivro(${index}, -1)" ${index === 0 ? 'disabled' : ''}>▲</button>
+                                <button class="btn-ordenar" title="Mover para baixo" aria-label="Mover para baixo" onclick="moverLivro(${index}, 1)" ${index === meusLivros.length - 1 ? 'disabled' : ''}>▼</button>
+                            </div>
                             <button onclick="abrirTracker(${index})">Abrir</button>
                         </div>
                     </div>
